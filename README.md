@@ -69,11 +69,11 @@ DSSD models only the edge–cloud link. Here 23.6 Mbps is the **target mean** of
 
 ## Paper experiments
 
-These stages rerun the experiments with the current code; they are not the published scores. Each configuration is one method, model family, task, and operating point.
+These stages rerun the experiments with the current code; they are not the published scores. Each configuration is one method, model family, task, and operating point. For a single 20 Mbps Table V result, follow the [DSD walkthrough](docs/experiments.md). For earlier protocols and implementation notes, see the [documentation archive](archive/docs-public-20261203/README.md).
 
 | Stage | Configurations | What to run |
 | --- | ---: | --- |
-| `main46` | 45 | Table V at 46 Mbps: 3 model families × 3 tasks × 5 methods. |
+| `main46` | 45 | 46 Mbps reference runs: 3 model families × 3 tasks × 5 methods. |
 | `core` | 63 | Includes `main46`, 9 CEE+ comparisons and 9 matched-window Static controls. |
 | `lowbw` | 90 | Adds 10 and 5 Mbps. Run after `core` if you want all performance results. |
 | `performance` | 153 | Union of `core` and `lowbw`; **do not** run it again after those two. |
@@ -132,7 +132,7 @@ The following groups cover the commonly used `--eval_mode` values. The mode regi
 | --- | --- |
 | `small`; `large` | Draft only; target only, respectively. The CLI still requires both model arguments. |
 | `sd`; `dsd` / `dist_spec`; `dssd` / `dist_split_spec`; `cuhlm` / `uncertainty_decoding`; `tk_slt` / `tkslt` | Draft and target; no acceptance heads or RL agents. |
-| [`specedge`](docs/baselines.md#specedge) | Draft and target only. This single-request baseline exchanges token IDs. `--specedge_lookahead` caps the next-round candidates drafted after predicting the bonus; it defaults to `--gamma`. Set it to `0` to disable proactive drafting. |
+| [`specedge`](docs/modes_inventory.md) | Draft and target only. This single-request baseline exchanges token IDs. `--specedge_lookahead` caps the next-round candidates drafted after predicting the bonus; it defaults to `--gamma`. Set it to `0` to disable proactive drafting. |
 | `adaptive_decoding` | Draft and target, plus one draft→target head. |
 | `adaptive_tridecoding` / `cee_sd`; `cee_sd_opportunistic`; `cee_dsd`, `cee_dssd`, `cee_cuhlm` | Little, draft, and target; both little→draft and draft→target heads. |
 | `tridecoding`; `cee_sd_no_arp` | Three models, no heads. The former is the fixed-window Static control without RL; the latter is the current no-ARP ablation, not Static. |
