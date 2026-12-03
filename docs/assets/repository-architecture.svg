@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="690" viewBox="0 0 1120 690" role="img" aria-labelledby="title" aria-describedby="desc" lang="en" xml:lang="en">
+  <title id="title">DuoDecoding repository map: how an evaluation runs</title>
+  <desc id="desc">Single-task and batch runs share an evaluator. The task prepares prompts and calls generate to run the selected decoding method. The method uses GPU model inference and caching, with an adaptive policy and simulated links where needed. The evaluator writes per-question records as JSONL and aggregate metrics as JSON.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9z" fill="#47667a"/></marker>
+    <style>
+      text {font-family:Arial,'Liberation Sans',sans-serif;fill:#182f40}
+      .code {font-family:'DejaVu Sans Mono',Consolas,monospace;font-size:16px;fill:#3a5363}
+      .title {font-size:32px;font-weight:bold} .head {font-size:22px;font-weight:bold} .body {font-size:18px} .small {font-size:16px;fill:#4a6170}
+      .label {font-size:14px;font-weight:bold;letter-spacing:2px;fill:#3b716e}
+      .edge {fill:none;stroke:#47667a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+      .card {fill:#fff;stroke:#c4d1d6;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1120" height="690" rx="16" fill="#f6f8f8"/>
+  <g id="heading">
+    <rect x="38" y="29" width="5" height="61" rx="2.5" fill="#16746c"/>
+    <text class="label" x="58" y="43">DUODECODING  /  REPOSITORY MAP</text>
+    <text class="title" x="55" y="84">How an evaluation runs</text>
+    <text class="small" x="1082" y="80" text-anchor="end">Device, edge, and cloud are roles. One machine can host all three.</text>
+    <path d="M38 108H1082" stroke="#d3dcdf"/>
+  </g>
+  <g id="edges" class="edge">
+    <!-- A single task and a matrix job reach the same evaluator. -->
+    <path d="M317 176H350V220M317 265H350V220H385" marker-end="url(#arrow)"/>
+    <path d="M729 220H815" marker-end="url(#arrow)"/>
+    <path d="M558 278V352" marker-end="url(#arrow)"/>
+    <!-- Individual methods use the facilities that their mode requires. -->
+    <path d="M558 469V505"/>
+    <path d="M558 505H199V543" marker-end="url(#arrow)"/>
+    <path d="M558 505V543" marker-end="url(#arrow)"/>
+    <path d="M558 505H919V543" marker-end="url(#arrow)"/>
+  </g>
+  <g id="single-entry">
+    <rect class="card" x="38" y="139" width="278" height="74" rx="10"/>
+    <text class="head" x="56" y="169">Single-task entry</text>
+    <text class="code" x="56" y="196">eval/eval_*.py</text>
+  </g>
+  <g id="matrix-entry">
+    <rect class="card" x="38" y="227" width="278" height="77" rx="10"/>
+    <text class="head" x="56" y="257">Batch runner</text>
+    <text class="code" x="56" y="284" style="font-size:14px">src/experiments/ → eval.worker</text>
+  </g>
+  <g id="evaluation">
+    <rect x="387" y="157" width="342" height="120" rx="12" fill="#e2f2ee" stroke="#53978b" stroke-width="1.6"/>
+    <text class="head" x="408" y="187">Task and evaluator</text>
+    <text class="code" x="408" y="213">eval/runner.py</text>
+    <text class="body" x="408" y="241">The task prepares prompts.</text>
+    <text class="body" x="408" y="263">The evaluator aggregates metrics.</text>
+  </g>
+  <text class="small" x="773" y="207" text-anchor="middle">writes</text>
+  <g id="records">
+    <rect x="818" y="157" width="264" height="120" rx="12" fill="#f8efdf" stroke="#c2a174" stroke-width="1.5"/>
+    <text class="head" x="838" y="192">Run outputs</text>
+    <text class="body" x="838" y="224">Per-question JSONL</text>
+    <text class="body" x="838" y="252">Run metrics (JSON)</text>
+  </g>
+  <text class="code" x="573" y="322">generate(input_ids)</text>
+  <g id="decoding">
+    <rect x="293" y="355" width="530" height="114" rx="12" fill="#193a4a"/>
+    <text class="head" x="315" y="390" style="fill:white">Decoding methods</text>
+    <text class="code" x="795" y="389" text-anchor="end" style="fill:#ace3d7">src/baselines/</text>
+    <path d="M316 404H799" stroke="#4c6975"/>
+    <text class="body" x="315" y="429" style="fill:#f0f6f6">DSD / DSSD (2 models): Draft → Target</text>
+    <text class="body" x="315" y="453" style="fill:#f0f6f6">CEE-SD (3 models): Little → Draft → Target</text>
+  </g>
+  <text class="small" x="575" y="495">used as needed</text>
+  <g id="runtime">
+    <rect class="card" x="38" y="546" width="322" height="112" rx="11"/>
+    <text class="head" x="58" y="574">Model runtime</text>
+    <text class="code" x="58" y="600">src/model_gpu.py</text>
+    <text class="small" x="58" y="626">Runs GPU forward passes and rolls</text>
+    <text class="small" x="58" y="646">back the KV cache after rejection.</text>
+  </g>
+  <g id="adaptive-policy">
+    <rect class="card" x="397" y="546" width="322" height="112" rx="11"/>
+    <text class="head" x="417" y="574">Adaptive policy</text>
+    <text class="code" x="417" y="600">src/rl_adapter.py</text>
+    <text class="small" x="417" y="626">Uses link conditions and draft state</text>
+    <text class="small" x="417" y="646">to set top-k and early stopping.</text>
+  </g>
+  <g id="link-simulator">
+    <rect class="card" x="758" y="546" width="324" height="112" rx="11"/>
+    <text class="head" x="778" y="574">Link simulator</text>
+    <text class="code" x="778" y="600">src/communication.py</text>
+    <text class="small" x="778" y="626">Estimates transfer time from</text>
+    <text class="small" x="778" y="646">payload size and link conditions.</text>
+  </g>
+</svg>

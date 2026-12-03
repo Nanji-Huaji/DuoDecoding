@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="728" viewBox="0 0 1120 728" role="img" aria-labelledby="title desc" lang="en" xml:lang="en">
+  <title id="title">The lifetime of one evaluation</title>
+  <desc id="desc">A worker starts a fresh evaluation. ModelStore attaches compatible resident weights or loads a new set. For each GSM8K question, the task encodes a prompt and calls generate. In each CEE-SD round, Little proposes tokens, Draft verifies and extends the proposal, and Target verifies it before the prefix is committed. The task scores the answer and appends one JSONL record. After all samples, the evaluator writes aggregate metrics to JSON. Model weights can survive evaluations; decoder counters belong to one evaluation and sequence state belongs to one sample.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9z" fill="#526f7f"/></marker>
+    <marker id="light-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 9 5 1 9z" fill="#a5d9ce"/></marker>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif;fill:#182f40}
+      .label {font-size:13px;font-weight:bold;letter-spacing:1.7px;fill:#3b716e}
+      .heading {font-size:32px;font-weight:bold} .h2 {font-size:22px;font-weight:bold} .h3 {font-size:19px;font-weight:bold}
+      .body {font-size:17px;fill:#344e5e} .sub {font-size:15px;fill:#475f6d}
+      .code {font-family:'DejaVu Sans Mono',Consolas,monospace;font-size:15px;fill:#344e5e}
+      .edge {stroke:#526f7f;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="1120" height="728" rx="16" fill="#f6f8f8"/>
+  <g id="heading">
+    <rect x="38" y="29" width="5" height="61" rx="2.5" fill="#16746c"/>
+    <text class="label" x="58" y="44">DUODECODING  /  RUNTIME VIEW</text>
+    <text class="heading" x="55" y="84">The lifetime of one evaluation</text>
+    <text class="sub" x="1082" y="80" text-anchor="end">Example: a worker runs GSM8K with CEE-SD</text>
+    <path d="M38 108H1082" stroke="#d3dcdf"/>
+  </g>
+  <text class="label" x="38" y="142">EXECUTION ORDER</text>
+  <text class="label" x="767" y="142">STATE LIFETIMES</text>
+  <g id="flow" class="edge">
+    <path d="M83 237V268" marker-end="url(#arrow)"/>
+    <path d="M83 588V624" marker-end="url(#arrow)"/>
+  </g>
+  <g id="setup">
+    <rect x="38" y="156" width="698" height="81" rx="10" fill="#fff" stroke="#c4d1d6" stroke-width="1.5"/>
+    <text x="59" y="188" class="label">01</text><text x="96" y="189" class="h2">Start an evaluation</text>
+    <text x="96" y="216" class="code">eval.worker → Evaluation.eval() → ModelStore.new_decoder()</text>
+  </g>
+  <g id="sample-loop">
+    <rect x="38" y="271" width="698" height="317" rx="12" fill="#e8f3f0" stroke="#71a59b" stroke-width="1.6"/>
+    <text class="label" x="59" y="303">02</text><text x="96" y="304" class="h2">For each question</text>
+    <path d="M60 320H714" stroke="#b1ccc5"/>
+    <text x="67" y="349" class="body">Encode the prompt and call <tspan class="code">run.generate(input_ids)</tspan>.</text>
+    <g id="round-loop">
+      <rect x="64" y="370" width="646" height="139" rx="9" fill="#193a4a"/>
+      <text x="83" y="396" class="label" style="fill:#a5d9ce">CEE-SD ROUND</text>
+      <text x="689" y="396" class="sub" text-anchor="end" style="fill:#dae9e9">Repeat until generation stops</text>
+      <path d="M83 410H690" stroke="#536c79"/>
+      <text x="84" y="447" class="h2" style="fill:#fff">Little</text>
+      <text x="84" y="475" class="sub" style="fill:#dae9e9">Propose tokens</text>
+      <text x="278" y="447" class="h2" style="fill:#fff">Draft</text>
+      <text x="278" y="475" class="sub" style="fill:#dae9e9">Verify and extend</text>
+      <text x="504" y="447" class="h2" style="fill:#fff">Target</text>
+      <text x="504" y="475" class="sub" style="fill:#dae9e9">Verify the full proposal</text>
+      <g stroke="#a5d9ce" fill="none" stroke-width="2" marker-end="url(#light-arrow)">
+        <path d="M219 441H258"/><path d="M438 441H484"/>
+      </g>
+    </g>
+    <text x="67" y="542" class="body">Return the generated tokens and decoding metrics.</text>
+    <text x="67" y="568" class="body">Score the answer and append a per-sample JSONL record.</text>
+  </g>
+  <g id="finalize">
+    <rect x="38" y="627" width="698" height="76" rx="10" fill="#f8efdf" stroke="#c2a174" stroke-width="1.5"/>
+    <text x="59" y="659" class="label" style="fill:#895e26">03</text><text x="96" y="660" class="h2">Finish the evaluation</text>
+    <text x="96" y="685" class="body">Compute throughput from totals and write the run metrics to JSON.</text>
+  </g>
+  <g id="state">
+    <rect x="767" y="156" width="315" height="547" rx="12" fill="#fff" stroke="#c4d1d6" stroke-width="1.5"/>
+    <text x="788" y="190" class="h3">Across evaluations</text>
+    <text x="788" y="221" class="body">A worker can reuse model</text>
+    <text x="788" y="246" class="body">weights when the load settings</text>
+    <text x="788" y="271" class="body">match. Otherwise it releases</text>
+    <text x="788" y="296" class="body">the old set and loads another.</text>
+    <path d="M788 318H1061" stroke="#d6dfe1"/>
+    <text x="788" y="351" class="h3">Within one evaluation</text>
+    <text x="788" y="381" class="body">The decoder and metric</text>
+    <text x="788" y="406" class="body">counters start fresh, even</text>
+    <text x="788" y="431" class="body">when weights are reused.</text>
+    <path d="M788 453H1061" stroke="#d6dfe1"/>
+    <text x="788" y="486" class="h3">Within one sample</text>
+    <text x="788" y="516" class="body">On rejection, roll back the KV</text>
+    <text x="788" y="541" class="body">cache to the retained prefix.</text>
+    <text x="788" y="566" class="body">For a new sample, start with</text>
+    <text x="788" y="591" class="body">empty sequence state.</text>
+    <path d="M788 614H1061" stroke="#d6dfe1"/>
+    <text x="788" y="646" class="label">TIMING</text>
+    <text x="788" y="674" class="sub">GPU compute is measured;</text><text x="788" y="694" class="sub">network transfer time is simulated.</text>
+  </g>
+</svg>

@@ -8,7 +8,7 @@
 
 ## 2. 主表的共同条件（`paper_table5`）
 
-当前论文主表（Table V）用 **20 Mbps**，含 3 个模型系列（Llama、Qwen1.5、Qwen3）× 3 个任务（MT-Bench noeval、GSM8K、HumanEval）× 5 种方法。CEE-SD 的 9 项在模拟 20 Mbps 链路下重新解码；四种固定策略基线的 36 项保留 46 Mbps 源运行的生成结果，按 20 Mbps 重算逐轮通信时间。取数示例见[架构页](<architecture.md>)。`paper_table5` 是[协议预设](<../src/protocols.py>)；[分阶段脚本](<../src/experiments/matrix.py>)中的 `main46` 仍指 46 Mbps，`lowbw` 指 10 和 5 Mbps。
+当前论文主表（Table V）用 **20 Mbps**，含 3 个模型系列（Llama、Qwen1.5、Qwen3）× 3 个任务（MT-Bench noeval、GSM8K、HumanEval）× 5 种方法。CEE-SD 的 9 项在模拟 20 Mbps 链路下重新解码；四种固定策略基线的 36 项保留 46 Mbps 源运行的生成结果，按 20 Mbps 重算逐轮通信时间。取数示例见实验指南的[主表与 notebook](<experiments.md#main-table>)。`paper_table5` 是[协议预设](<../src/protocols.py>)；[分阶段脚本](<../src/experiments/matrix.py>)中的 `main46` 仍指 46 Mbps，`lowbw` 指 10 和 5 Mbps。
 
 | 项目 | 主表条件 |
 |---|---|
