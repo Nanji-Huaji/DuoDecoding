@@ -12,6 +12,11 @@ from pathlib import Path
 
 import numpy as np
 
+# Direct invocation puts tools/ops, not the repository, on the import path.
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if not __package__:
+    sys.path.insert(0, str(REPO_ROOT))
+
 from src.acc_head_registry import resolve_acc_head_path
 from src.rl_agent_registry import ROLE_LITTLE, ROLE_MAIN, get_rl_agent_spec
 
@@ -734,7 +739,7 @@ if __name__ == "__main__":
     # start_script=cmds/train_rl_mixed.sh 内部选择，与此参数无关。
     args = parser.parse_args()
 
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))
+    os.chdir(REPO_ROOT)
     manager = TrainingManager(
         model_series_name=args.model, start_script="cmds/train_rl_mixed.sh"
     )

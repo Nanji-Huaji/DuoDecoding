@@ -1,0 +1,2 @@
+# Machine-specific operator scripts are kept locally, not shipped with the repository.
+/local/

@@ -81,7 +81,7 @@ train_series() {
     wait_for_gpu "$GPU_ID" "$MIN_FREE_MB"
 
     # 启动训练
-    uv run python auto_train_manager.py --model "$series" 2>&1 | tee "$log_file"
+    uv run python tools/ops/auto_train_manager.py --model "$series" 2>&1 | tee "$log_file"
     local exit_code=$?
 
     if [[ $exit_code -eq 0 ]]; then

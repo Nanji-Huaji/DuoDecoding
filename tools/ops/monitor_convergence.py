@@ -80,7 +80,7 @@ def monitor_training(log_file_path, window_size=5, stagnation_threshold=0.01, ch
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python monitor_convergence.py <log_file_path>")
+        print(f"Usage: python {sys.argv[0]} <log_file_path>")
         sys.exit(1)
     
     log_file = sys.argv[1]
