@@ -1,3 +1,9 @@
+"""Compare saved answers with their large-model baseline.
+
+From the repository root: python tools/analysis/calculate_consistency.py SUMMARY.json
+Reads exp/<experiment>/*.jsonl and writes consistency_data.json in the working directory.
+"""
+
 import glob
 import json
 import os

@@ -11,3 +11,7 @@ temp 0.7（冻结值 0.0）、N=40（冻结 80）、`--no-charge_residual_payloa
 
 重跑：`GPU=<id> bash scripts/k_sweep.sh`，再按本目录 CSV 的列定义从
 `exp/ksweep_*/*_metrics.json` 重新提取。
+
+## 旧 GSM8K 阈值扫描
+
+`exp_threshold_vs_quality.py` 留作历史配置参考，不是当前实验入口。它固定使用 GPU 0–3；当前 CEE-CUHLM 不用 `small_draft_threshold` 做内层判定，因此扫描 S1 不能用于比较该阈值的效果。如确需重跑，请从仓库根目录用 `python -m archive.sweeps.exp_threshold_vs_quality`；该命令会直接启动实验。
