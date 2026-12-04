@@ -270,8 +270,8 @@ def main() -> int:
 
     print("\n" + "=" * 66)
     if total_bad == 0:
-        print(f"全部通过（{total_ok} 项）—— 可以开始跑实验了。")
-        print("示例：bash scripts/run_baseline_table.sh 0")
+        print(f"{args.model_set} 配置的自检通过（{total_ok} 项）。")
+        print("单题验证：见 README.md#quickstart-run-one-mt-bench-question")
     else:
         print(f"通过 {total_ok} 项，**失败 {total_bad} 项** —— 见上面的 ✗ 与修复建议。")
         print("一键补齐外部资产：python scripts/setup/download_assets.py --only paper")

@@ -5,7 +5,7 @@
 # 特性：幂等（可重复跑，已完成的步骤自动跳过）、可断点续传、不硬编码任何密钥
 #
 # 用法:
-#   bash scripts/setup/setup_env.sh                      # 默认：论文最小集（~52GB）
+#   bash scripts/setup/setup_env.sh                      # 默认模型集：三个 Llama 模型（~52GB）
 #   bash scripts/setup/setup_env.sh --only all           # 全部模型（~770GB）
 #   bash scripts/setup/setup_env.sh --skip-deps          # 只补资产，不动 Python 环境
 #   bash scripts/setup/setup_env.sh --hf-endpoint https://hf-mirror.com
@@ -111,7 +111,7 @@ else
     ok "uv sync --frozen 完成（与 uv.lock 完全一致）"
   else
     warn "--frozen 失败（可能网络中断或 lock 与 pyproject 不一致），回退到普通 sync"
-    uv sync || die "依赖安装失败：检查网络/代理，或看 docs/setup.md 的镜像配置"
+    uv sync || die "依赖安装失败：检查网络和代理设置，或按 README.md#setup 中的 pip 步骤安装。"
     ok "uv sync 完成"
   fi
   [ -x .venv/bin/python ] || die ".venv/bin/python 不存在，venv 创建失败"
@@ -164,15 +164,15 @@ set -e
 say ""
 say "════════════════════════════════════════════════════════════════"
 if [ "$CHECK_RC" -eq 0 ]; then
-  ok "环境配置完成，可以开始跑实验"
+  ok "$ONLY 配置的环境自检通过"
   say ""
-  say "  论文主表:      bash scripts/run_baseline_table.sh 0"
+  say "  单题验证:      见 README.md#quickstart-run-one-mt-bench-question"
   say "  环境复检:      .venv/bin/python scripts/setup/check_env.py --smoke"
   say "  补齐资产:      .venv/bin/python scripts/setup/download_assets.py --only paper"
 else
   warn "自检有未通过项（见上面 ✗）—— 把输出贴出来即可定位"
   say ""
-  say "  常见修复见 docs/setup.md；重新执行本脚本是安全的（幂等）"
+  say "  安装步骤见 README.md#setup；修复失败项后可重新运行本脚本。"
 fi
 say "════════════════════════════════════════════════════════════════"
 exit "$CHECK_RC"
