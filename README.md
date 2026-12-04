@@ -1,6 +1,6 @@
-# DuoDecoding
+# CEE-SD
 
-DuoDecoding runs speculative decoding on real language models and simulates the cost of exchanging proposals and verification results between device, edge, and cloud. Use it to compare two-model baselines with three-model CEE-SD under the same bandwidth and latency assumptions. Reported communication time is simulated; a single-GPU run is not a network benchmark.
+CEE-SD runs speculative decoding on real language models and simulates the cost of exchanging proposals and verification results between device, edge, and cloud. Use it to compare two-model baselines with three-model CEE-SD under the same bandwidth and latency assumptions. Reported communication time is simulated; a single-GPU run is not a network benchmark.
 
 [Run one question](#quickstart-run-one-mt-bench-question) · [Rerun paper experiments](#paper-experiments) · [Train an RL agent](#optional-train-an-rl-agent)
 
@@ -10,8 +10,8 @@ Use CPython 3.10 and run the commands below from the repository root. Model eval
 
 ```bash
 GIT_LFS_SKIP_SMUDGE=1 git clone --recurse-submodules \
-  https://github.com/Nanji-Huaji/DuoDecoding.git
-cd DuoDecoding
+  https://github.com/Nanji-Huaji/CEE-SD.git
+cd CEE-SD
 uv sync --frozen
 source .venv/bin/activate
 ```
