@@ -142,6 +142,8 @@ Use `--acc_head_path PATH` for a single head; use `--small_draft_acc_head_path P
 
 ## Optional: train an RL agent
 
+For the training manager, idle-GPU scheduler, and log monitor, see the [operator scripts](tools/ops/README.md).
+
 For inference with a trained policy, pass `--use_rl_adapter --disable_rl_update` in a supported mode and **check which file was loaded**. The main agent is keyed by draft→target; the little agent by little→draft. To print an expected path without loading or creating a checkpoint:
 
 ```bash

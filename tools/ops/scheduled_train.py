@@ -1,7 +1,7 @@
 import time
 import subprocess
-import os
 import sys
+from pathlib import Path
 
 def get_gpu_utilization():
     """Returns a list of GPU utilization percentages."""
@@ -45,7 +45,7 @@ def monitor_and_train():
 
     # 3. 启动训练
     # 使用当前 Python 解释器运行 auto_train_manager.py
-    cmd = [sys.executable, "auto_train_manager.py"]
+    cmd = [sys.executable, str(Path(__file__).resolve().with_name("auto_train_manager.py"))]
     print(f"执行命令: {' '.join(cmd)}")
     
     try:
