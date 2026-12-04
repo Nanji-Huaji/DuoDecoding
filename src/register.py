@@ -22,7 +22,7 @@ class Register:
 
         def decorator(func):
             # D2：异函数同名注册显式拒绝。此前的静默覆盖会掩盖 import
-            # 副作用（例如 profile_cee_dsd.py 的同名插桩类覆盖生产实现）。
+            # 副作用（例如临时插桩类覆盖同名的生产实现）。
             # 同一函数挂多个名字（别名，如 dist_split_spec/dssd）合法。
             existing = cls._DECODING_REGISTRY.get(name)
             if existing is not None and existing.__code__ is not func.__code__:
